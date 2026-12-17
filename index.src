@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Hours — waskel_Ji</title>
+<meta name="theme-color" content="#0b0e19">
+<meta name="description" content="Turn your name or GitHub handle into a living skyline. Ride the metro, take a night drive and write your name in the sky.">
+<meta property="og:title" content="After Hours · Your name in lights">
+<meta property="og:description" content="Your own city, a midnight drone show and a shareable animation. All in the browser.">
+<meta property="og:image" content="https://rahulwaskale99.github.io/after-hours/images/skyline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23161924'/%3E%3Cpath d='M9 30V17M16 30V6M23 30V12M30 30V21' stroke='%23ff8651' stroke-width='5'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<canvas id="sea" tabindex="0" aria-label="3D city. Drag to orbit the skyline and scroll to zoom. Use 1 to 5 for cameras, T for lighting, Space to pause and H to hide the controls."></canvas>
+<div id="boot">Building the skyline…</div>
+<div class="shade"></div>
+<header>
+ <a id="brand" class="brand" target="_blank" rel="noopener" href="https://github.com/rahulwaskale99/after-hours">
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35V17M14 35V4M23 35V11M32 35V22" stroke="currentColor" stroke-width="6"/></svg>
+  <span>waskel_Ji<small>after-hours</small></span>
+ </a>
+ <nav>
+  <div class="pill times" role="group" aria-label="Lighting">
+   <button title="Sunrise" aria-label="Sunrise" data-time="2" data-i="sun"></button>
+   <button title="Sunset" aria-label="Sunset" data-time="0" aria-pressed="true" data-i="sunset"></button>
+   <button title="Midnight" aria-label="Midnight" data-time="1" data-i="moon"></button>
+  </div>
+  <button title="Play soundtrack" aria-label="Play soundtrack" class="pill icon" id="music" data-i="muted" aria-pressed="false"></button>
+  <button id="hide" title="Hide controls (H)" aria-label="Hide controls" class="pill icon" data-i="focus"></button>
+  <a id="github" class="pill" href="https://github.com/rahulwaskale99/after-hours" target="_blank" rel="noopener" aria-label="View on GitHub"><i data-i="star"></i><span>GitHub</span><i data-i="arrow"></i></a>
+ </nav>
+</header>
+<main>
+ <div id="tooltip" hidden></div>
+ <div id="caption">
+  <button id="identity" title="Explore the city"></button>
+  <h1 id="title">Rahul City</h1>
+ </div>
+ <div class="control">
+  <div id="hint">Drag to orbit &nbsp; / &nbsp; Click a tower</div>
+  <div id="dock" class="pill" role="group" aria-label="Camera">
+   <button data-mode="0" aria-pressed="true" data-i="city">Skyline</button>
+   <button data-mode="1" data-i="train">Metro</button>
+   <button data-mode="2" data-i="car">Drive</button>
+   <button data-mode="3" data-i="plane">Flight</button>
+   <button data-mode="4" data-i="spark">Drone show</button>
+  </div>
+ </div>
+ <div id="actions">
+  <button id="pause" title="Pause animation" aria-label="Pause animation" class="pill icon" data-i="pause"></button>
+  <button class="pill icon" id="share" aria-label="Share and export" title="Share and export" data-i="share"></button>
+  <button class="pill primary" id="create">Create city <i data-i="arrow"></i></button>
+ </div>
+</main>
+<button id="reveal" class="pill icon" title="Show controls" aria-label="Show controls" hidden data-i="focus"></button>
+<div id="toast" role="status"></div>
+<dialog id="modal" aria-labelledby="heading">
+ <button id="close" title="Close" aria-label="Close" data-i="x"></button>
+ <div class="region"><i data-i="waves"></i><b id="eyebrow"></b></div>
+ <h2 id="heading"></h2>
+ <section id="creator" hidden>
+  <div class="switch">
+   <button id="dev" aria-pressed="true">GitHub profile</button>
+   <button id="gift" aria-pressed="false">Any name</button>
+  </div>
+  <form id="form">
+   <div id="gitFields">
+    <label for="login">GitHub username</label>
+    <input type="text" id="login" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="76" placeholder="@yourname">
+    <p>Up to eight of your latest public repositories become landmarks. Languages color the lights. Stars add height.</p>
+   </div>
+   <div id="nameFields" hidden>
+    <label for="guest">Who is it for?</label>
+    <input id="guest" maxlength="32" autocomplete="off" placeholder="Enter a name">
+    <label for="note">A message <em>optional</em></label>
+    <textarea id="note" maxlength="280" rows="3" placeholder="Meet me under the city lights…"></textarea>
+    <p>Anyone with the link can read your message. It stays in the URL.</p>
+   </div>
+   <div id="problem" role="alert"></div>
+   <button class="solid primary" id="generate" type="submit" data-i="spark">Build my city</button>
+  </form>
+ </section>
+ <section id="directory" hidden><p id="source"></p><div id="list"></div></section>
+ <section id="project" hidden>
+  <p id="details"></p>
+  <a class="solid" id="visit" target="_blank" rel="noopener" data-i="arrow">View on GitHub</a>
+  <button class="row" id="viewAll" data-i="house">All landmarks</button>
+ </section>
+ <section id="letter" hidden>
+  <div id="message"></div>
+  <button id="land" class="solid primary" data-i="heart">Explore my city</button>
+ </section>
+ <section id="sharing" hidden>
+  <div class="linkrow"><input aria-label="City link" readonly id="link"><button id="copy" class="solid" data-i="copy">Copy</button></div>
+  <button class="row" id="native" hidden data-i="share">Share to an app</button>
+  <button class="row" id="png" data-i="camera">Save wallpaper <small>PNG</small></button>
+  <button class="row" id="gif" data-i="film">Render drone show <small>GIF</small></button>
+  <div id="results" hidden>
+   <img alt="Your animated city" id="preview">
+   <a class="solid" id="saveGif" download="city.gif" data-i="download">Save city.gif</a>
+  </div>
+  <button class="row" id="markdown" data-i="copy">Copy README snippet</button>
+  <p>For GitHub, save <strong>city.gif</strong> next to your README.md and paste the snippet into it. The snippet opens your playable city and leaves out any personal message.</p>
+  <p id="shareStatus" role="status"></p>
+ </section>
+</dialog>
+<noscript>After Hours needs JavaScript and WebGL 2. Please open it in a modern browser.</noscript>
+<script>
+if(!document.createElement('canvas').getContext('webgl2')){document.getElementById('boot').textContent='Please enable WebGL 2 or open this city in a browser with hardware acceleration.'}
+</script>
+<!--SCRIPT-->
+</body>
+</html>
