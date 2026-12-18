@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "A procedural waterfront city and drone show for your name or public GitHub profile.",
-  "author": "waskel_Ji",
+  "author": "waskel_ji",
   "scripts": {
     "build": "node build.cjs",
     "test": "npm run build && node smoke.cjs"

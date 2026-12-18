@@ -16,7 +16,7 @@ function stamp(c, w, h) {
   c.fillRect(0, h - 153 * f, w, 153 * f);
   c.fillStyle = '#ffffff';
   c.font = 'bold ' + 28 * f + 'px Arial';
-  c.fillText('waskel_Ji', 37 * f, h - 51 * f);
+  c.fillText('waskel_ji', 37 * f, h - 51 * f);
   c.font = 18 * f + 'px monospace';
   c.fillStyle = '#ffc095';
   c.fillText('after-hours', 37 * f, h - 25 * f);

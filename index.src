@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>After Hours — waskel_Ji</title>
+<title>After Hours — waskel_ji</title>
 <meta name="theme-color" content="#0b0e19">
 <meta name="description" content="Turn your name or GitHub handle into a living skyline. Ride the metro, take a night drive and write your name in the sky.">
 <meta property="og:title" content="After Hours · Your name in lights">
@@ -18,9 +18,9 @@
 <div id="boot">Building the skyline…</div>
 <div class="shade"></div>
 <header>
- <a id="brand" class="brand" target="_blank" rel="noopener" href="https://github.com/rahulwaskale99/after-hours">
+ <a id="brand" class="brand" target="_blank" rel="noopener" href="https://github.com/rahulwaskale99">
   <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35V17M14 35V4M23 35V11M32 35V22" stroke="currentColor" stroke-width="6"/></svg>
-  <span>waskel_Ji<small>after-hours</small></span>
+  <span>waskel_ji<small>after-hours</small></span>
  </a>
  <nav>
   <div class="pill times" role="group" aria-label="Lighting">

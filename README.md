@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/rahulwaskale99"><img src="https://raw.githubusercontent.com/rahulwaskale99/rahulwaskale99/main/gallery/signature.svg" width="145" alt="waskel_ji"></a><br><sub>after-hours &nbsp; · &nbsp; <a href="https://rahulwaskale99.github.io/stressframe/?guide=after-hours">Quick start &amp; optional AI help</a></sub></p>
+
 <div align="center">
 
 # After Hours
@@ -8,7 +10,7 @@
 
 [![A swarm of lights spells Rahul above the waterfront at night](https://rahulwaskale99.github.io/after-hours/images/city.gif)](https://rahulwaskale99.github.io/after-hours/#demo=1&view=4&light=1)
 
-Made by [**waskel_Ji**](https://github.com/rahulwaskale99)
+Made by [**waskel_ji**](https://github.com/rahulwaskale99)
 
 </div>
 
